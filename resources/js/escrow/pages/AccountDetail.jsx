@@ -149,7 +149,6 @@ export default function AccountDetail() {
                 </div>
             </div>
 
-            {/* ✅ Mobile-friendly wrapper */}
             <div className="table-wrap">
                 <table className="table">
                     <thead>
@@ -173,7 +172,6 @@ export default function AccountDetail() {
                 </table>
             </div>
 
-            {/* Modal */}
             {showModal && (
                 <div
                     className="modal-overlay"
