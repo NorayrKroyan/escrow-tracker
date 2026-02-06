@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './escrow/App'
 
 createRoot(document.getElementById('app')).render(
-    <BrowserRouter>
+    <BrowserRouter basename="/escrow-tracker">
         <App />
     </BrowserRouter>
 )
