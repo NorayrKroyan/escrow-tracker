@@ -152,7 +152,11 @@ class DriverPerformanceController extends Controller
         $rows = (clone $base)->selectRaw("
             TRIM(last_name)  AS last_name,
             TRIM(first_name) AS first_name,
-            SUM(COALESCE(client_pay,0)) AS truck_revenue,
+
+            -- FIX per client comment:
+            -- Truck revenue must be SUM(carrier_pay), not SUM(client_pay)
+            SUM(COALESCE(carrier_pay,0)) AS truck_revenue,
+
             COUNT(id_load) AS load_count,
             SUM(COALESCE(tons,0)) AS tons,
             TRIM(carrier_name) AS carrier_name,
